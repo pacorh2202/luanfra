@@ -614,6 +614,9 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   .cat-sello b{font-size:1.35rem}
 }
 
+.form label.cat-ok.cat-news{margin-top:14px;padding-top:0;border-top:0}
+.cat-news b{color:var(--fg);font-weight:600}
+.cat-news em{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sec)}
 /* Pulido de diseño (2026-11-27) */
 .gf-lista li{display:block;position:relative;padding:13px 0 13px 21px}
 .gf-lista li::before{position:absolute;left:0;top:calc(13px + .8em - 3px)}
@@ -892,6 +895,8 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       </div>
       <label class="cat-ok"><input type="checkbox" id="c-ok" required>
         <span>Acepto la <a href="/politica-privacidad/" target="_blank" rel="noopener">política de privacidad</a>. Usaremos tu email solo para enviarte el catálogo y responder a tus consultas.</span></label>
+      <label class="cat-ok cat-news"><input type="checkbox" id="c-news" name="newsletter" value="Sí">
+        <span>Quiero recibir el boletín de Talleres Luanfra: capacidad disponible, piezas fabricadas y novedades. <b>Una vez al mes como máximo</b>; puedes darte de baja cuando quieras. <em>(Opcional)</em></span></label>
       <button class="btn bloq" type="submit" aria-disabled="true">Descargar el catálogo
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>
       <p class="cat-req">* Necesitamos tu email para enviarte el catálogo</p>
@@ -1189,6 +1194,8 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       carga.set('_subject', 'Descarga del catálogo desde la web');
       carga.set('_template', 'table'); carga.set('_captcha', 'false');
       carga.set('origen', 'Catálogo de capacidades 2026'); carga.set('privacidad', 'Aceptada');
+      carga.set('newsletter', document.getElementById('c-news').checked ? 'SÍ, quiere el boletín' : 'No');
+      carga.set('_subject', document.getElementById('c-news').checked ? 'Descarga del catálogo + alta en boletín' : 'Descarga del catálogo desde la web');
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var t = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
       var fin = function(){
