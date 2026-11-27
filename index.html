@@ -59,7 +59,6 @@
     "longitude": -1.2131
   },
   "telephone": "+34968389401",
-  "faxNumber": "+34968386579",
   "email": "operaciones@luanfra.com",
   "openingHoursSpecification": [
     {
@@ -553,6 +552,11 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 
 }
 
+.ver-pag{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:30px}
+.ver{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--acc);border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .25s,gap .25s}
+.ver:hover{border-color:var(--acc);gap:12px}
+.ver svg{width:11px;height:11px}
 /* Franja de servicios (2026-11-16) */
 #seo-servicios{border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08)}
 .srv{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding-top:22px;padding-bottom:22px}
@@ -608,6 +612,17 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   .cat-form .btn{width:100%}
   .cat-sello{transform:translate(-6px,18px);padding:11px 14px}
   .cat-sello b{font-size:1.35rem}
+}
+
+/* Pulido de diseño (2026-11-27) */
+.gf-lista li{display:block;position:relative;padding:13px 0 13px 21px}
+.gf-lista li::before{position:absolute;left:0;top:calc(13px + .8em - 3px)}
+.banda-txt .wrap{width:100%}
+.mapa-cab{margin-bottom:24px}
+@media(max-width:560px){
+  .ficha{min-height:0}
+  .ficha p{margin-top:10px}
+  .mapa-cab{margin-bottom:18px}
 }
 </style>
 </head>
@@ -666,18 +681,6 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   </div>
 </header>
 
-<section id="seo-servicios" class="tema t-blanco" data-tema="blanco">
-  <div class="wrap srv">
-    <span class="srv-et">Servicios</span>
-    <nav class="srv-lista" aria-label="Servicios">
-      <a href="/mecanizado-murcia/">Mecanizado en Murcia</a>
-      <a href="/mecanizado-gran-formato/">Gran formato</a>
-      <a href="/torneado-fresado-cnc-murcia/">Torneado y fresado CNC</a>
-      <a href="/piezas-especiales/">Piezas especiales</a>
-      <a class="srv-acc" href="#contacto">Pedir presupuesto</a>
-    </nav>
-  </div>
-</section>
 <!-- ============ EMPRESA (blanco) ============ -->
 <section class="tema t-blanco" data-tema="blanco" id="empresa">
   <div class="cinta" aria-hidden="true">
@@ -743,6 +746,11 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       <div class="cap rv"><span class="cap-num">08</span><span class="cap-nom">Soldadura</span><span class="cap-det">Sección cerrada de soldadura conforme a las normativas vigentes</span></div>
       <div class="cap rv"><span class="cap-num">09</span><span class="cap-nom">Mecanizado general</span><span class="cap-det">Piezas de pequeño y gran tamaño para maquinaria industrial</span></div>
     </div>
+    <div class="ver-pag rv">
+      <a class="ver" href="/torneado-fresado-cnc-murcia/">Torneado y fresado CNC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="ver" href="/piezas-especiales/">Piezas especiales a medida <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="ver" href="/mecanizado-murcia/">Mecanizado en Murcia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
 
     <div class="piezas">
       <figure class="foto rv"><picture><source srcset="img/pinon-cadena.webp" type="image/webp"><img src="img/pinon-cadena.jpg" alt="Piñón de cadena de acero tallado en Talleres Luanfra" loading="lazy" decoding="async" width="1000" height="1333"></picture>
@@ -774,6 +782,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
         <li><b>Puentes grúa de 10 Tn</b> en toda la planta</li>
         <li><b>Soldadura propia</b> en sección cerrada, y mecanizado del conjunto ya soldado</li>
       </ul>
+      <div class="ver-pag rv d2"><a class="ver" href="/mecanizado-gran-formato/">Ver mecanizado de gran formato <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="gf-fotos">
       <figure class="foto rv d1"><picture><source srcset="img/granformato-1.webp" type="image/webp"><img src="img/granformato-1.jpg" alt="Estructura soldada de gran tamaño amarrada sobre la bancada de la mandrinadora" loading="lazy" decoding="async" width="1050" height="1400"></picture>
@@ -916,14 +925,6 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 
 <!-- ============ CIFRAS + CONTACTO (negro) ============ -->
 <section class="tema t-negro" data-tema="negro">
-  <div class="wrap" style="padding-top:clamp(70px,9vw,120px)">
-    <div class="cifras-grid">
-      <div class="cifra rv"><b data-n="1973">1973</b><span>Año de fundación</span></div>
-      <div class="cifra rv d1"><b data-n="1000" data-mil="1">1.000<em>t/año</em></b><span>Capacidad de producción</span></div>
-      <div class="cifra rv d2"><b>X10.000<em>mm</em></b><span>Recorrido máximo de fresado</span></div>
-      <div class="cifra rv d3"><b data-n="10">10<em>Tn</em></b><span>Puentes grúa en toda la planta</span></div>
-    </div>
-  </div>
   </div>
 
   <div class="wrap sec" id="contacto">
@@ -939,7 +940,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-          <div><b>Teléfono</b><span><a href="tel:+34968389401">968 38 94 01</a> &nbsp;·&nbsp; Fax 968 38 65 79</span></div></li>
+          <div><b>Teléfono</b><span><a href="tel:+34968389401">968 38 94 01</a></span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <div><b>Email</b><span><a href="mailto:operaciones@luanfra.com">operaciones@luanfra.com</a></span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
@@ -980,7 +981,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
         <nav class="pie-nav" aria-label="Pie de página">
           <a href="#empresa">Empresa</a><a href="#capacidades">Capacidades</a>
           <a href="#granformato">Gran formato</a><a href="#maquinaria">Maquinaria</a>
-          <a href="#alcance">Alcance</a><a href="#contacto">Contacto</a>
+          <a href="#catalogo">Catálogo</a><a href="#alcance">Alcance</a><a href="#contacto">Contacto</a>
         </nav>
       </div>
       <div class="pie-seo" aria-label="Servicios y zonas">
