@@ -585,6 +585,23 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 @media(min-width:1860px){html{font-size:112.5%}:root{--ancho:1700px}}
 @media(min-width:2300px){html{font-size:125%}:root{--ancho:1960px}}
 
+
+/* Hero con foto en panel: la foto nunca se amplía (2026-11-27) */
+.hero-panel{background:#08090B}
+.hero-panel::after{background:linear-gradient(rgba(8,9,11,.35),transparent 30%,transparent 70%,rgba(8,9,11,.55))}
+.hero-panel .hero-maquina{inset:auto;right:var(--pad);top:104px;bottom:118px;
+  width:min(36vw,560px);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.hero-panel .hero-maquina img{object-position:50% 50%;filter:grayscale(.35) contrast(1.06)}
+.hero-panel .hero-maquina.fondo-negro{border:0}
+.hero-panel .hero-maquina.fondo-negro img{object-fit:contain;filter:none}
+.hero-panel h1,.hero-panel .cuerpo{max-width:min(15ch,52vw)}
+.hero-panel .pista{display:none}
+.hero-panel .cuerpo{max-width:min(42ch,48vw)}
+@media(max-width:860px){
+  .hero-panel .hero-maquina{right:-14vw;top:64px;bottom:auto;height:56svh;width:82vw;border:0;opacity:.4;-webkit-mask-image:linear-gradient(to right,transparent,#000 55%),linear-gradient(to top,transparent,#000 40%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 55%);mask-image:linear-gradient(to right,transparent,#000 55%),linear-gradient(to top,transparent,#000 40%);mask-composite:intersect}
+  .hero-panel .hero-maquina img{opacity:1}
+  .hero-panel h1,.hero-panel .cuerpo{max-width:none}
+}
 </style>
 <style>
 /* Paginas de servicio (2026-11-16) */
@@ -678,10 +695,10 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 </nav>
 
 <!-- ============ HERO (negro) ============ -->
-<header class="hero tema t-negro" id="top" data-tema="negro">
-  <div class="hero-maquina" aria-hidden="true">
-    <picture><source srcset="/img/nave-planta.webp" type="image/webp">
-      <img src="/img/nave-planta.jpg" alt="" width="2000" height="1267" fetchpriority="high" decoding="async"></picture>
+<header class="hero hero-panel tema t-negro" id="top" data-tema="negro">
+  <div class="hero-maquina fondo-negro" aria-hidden="true">
+    <picture><source srcset="/img/brida-fondo-negro.webp" type="image/webp">
+      <img src="/img/brida-fondo-negro.jpg" alt="" fetchpriority="high" decoding="async"></picture>
   </div>
   <div class="wrap hero-in">
     <span class="marca-sec">[00] — Piezas especiales · Molina de Segura</span>
@@ -735,8 +752,8 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
     <div class="piezas">
       <figure class="foto rv"><picture><source srcset="/img/pinon-cadena.webp" type="image/webp"><img src="/img/pinon-cadena.jpg" alt="Piñón de cadena especial fabricado a medida" loading="lazy" decoding="async"></picture>
         <figcaption><b>Piñón especial</b>Tallado propio</figcaption></figure>
-      <figure class="foto rv d1"><picture><source srcset="/img/brida-fondo-negro.webp" type="image/webp"><img src="/img/brida-fondo-negro.jpg" alt="Brida de acero fabricada bajo plano" loading="lazy" decoding="async"></picture>
-        <figcaption><b>Brida</b>Bajo plano</figcaption></figure>
+      <figure class="foto rv d1"><picture><source srcset="/img/brida-fondo-gris-2.webp" type="image/webp"><img src="/img/brida-fondo-gris-2.jpg" alt="Brida de acero mecanizada a medida" loading="lazy" decoding="async"></picture>
+        <figcaption><b>Brida mecanizada</b>Torneado y taladrado</figcaption></figure>
       <figure class="foto rv d2"><picture><source srcset="/img/pinones-pareja.webp" type="image/webp"><img src="/img/pinones-pareja.jpg" alt="Pareja de piñones de cadena fabricados a medida" loading="lazy" decoding="async"></picture>
         <figcaption><b>Piñones de cadena</b>Serie acabada</figcaption></figure>
     </div>

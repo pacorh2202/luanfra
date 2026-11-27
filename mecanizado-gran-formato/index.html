@@ -585,6 +585,23 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 @media(min-width:1860px){html{font-size:112.5%}:root{--ancho:1700px}}
 @media(min-width:2300px){html{font-size:125%}:root{--ancho:1960px}}
 
+
+/* Hero con foto en panel: la foto nunca se amplía (2026-11-27) */
+.hero-panel{background:#08090B}
+.hero-panel::after{background:linear-gradient(rgba(8,9,11,.35),transparent 30%,transparent 70%,rgba(8,9,11,.55))}
+.hero-panel .hero-maquina{inset:auto;right:var(--pad);top:104px;bottom:118px;
+  width:min(36vw,560px);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.hero-panel .hero-maquina img{object-position:50% 50%;filter:grayscale(.35) contrast(1.06)}
+.hero-panel .hero-maquina.fondo-negro{border:0}
+.hero-panel .hero-maquina.fondo-negro img{object-fit:contain;filter:none}
+.hero-panel h1,.hero-panel .cuerpo{max-width:min(15ch,52vw)}
+.hero-panel .pista{display:none}
+.hero-panel .cuerpo{max-width:min(42ch,48vw)}
+@media(max-width:860px){
+  .hero-panel .hero-maquina{right:-14vw;top:64px;bottom:auto;height:56svh;width:82vw;border:0;opacity:.4;-webkit-mask-image:linear-gradient(to right,transparent,#000 55%),linear-gradient(to top,transparent,#000 40%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 55%);mask-image:linear-gradient(to right,transparent,#000 55%),linear-gradient(to top,transparent,#000 40%);mask-composite:intersect}
+  .hero-panel .hero-maquina img{opacity:1}
+  .hero-panel h1,.hero-panel .cuerpo{max-width:none}
+}
 </style>
 <style>
 /* Paginas de servicio (2026-11-16) */
@@ -678,10 +695,10 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 </nav>
 
 <!-- ============ HERO (negro) ============ -->
-<header class="hero tema t-negro" id="top" data-tema="negro">
+<header class="hero hero-panel tema t-negro" id="top" data-tema="negro">
   <div class="hero-maquina" aria-hidden="true">
-    <picture><source srcset="/img/maq-mandrinadora.webp" type="image/webp">
-      <img src="/img/maq-mandrinadora.jpg" alt="" width="2000" height="1267" fetchpriority="high" decoding="async"></picture>
+    <picture><source srcset="/img/granformato-2.webp" type="image/webp">
+      <img src="/img/granformato-2.jpg" alt="" fetchpriority="high" decoding="async"></picture>
   </div>
   <div class="wrap hero-in">
     <span class="marca-sec">[00] — Gran formato · Molina de Segura</span>
@@ -715,7 +732,8 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">Para piezas redondas grandes disponemos de un <strong>torno CNC de volteo de Ø 950 × 2.000 mm</strong>. Toda la planta está cubierta por <strong>puentes grúa de 10 toneladas</strong>, así que movemos y volteamos la pieza sin sacarla del taller.</p>
       <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">La ventaja para ti: <strong>un solo proveedor</strong> para soldar el conjunto, mecanizarlo ya soldado y verificarlo. Menos transportes entre talleres y un único responsable de la medida final.</p>
       </div>
-      <figure class="foto rv d1"><picture><source srcset="/img/maq-soraluce.webp" type="image/webp"><img src="/img/maq-soraluce.jpg" alt="Fresadora de columna móvil Soraluce para piezas de gran formato" loading="lazy" decoding="async"></picture></figure>
+      <figure class="foto rv d1 vertical"><picture><source srcset="/img/granformato-1.webp" type="image/webp"><img src="/img/granformato-1.jpg" alt="Estructura soldada de gran tamaño amarrada sobre la bancada" loading="lazy" decoding="async"></picture>
+        <figcaption><b>Conjunto soldado</b>Amarre sobre bancada</figcaption></figure>
     </div>
   </div>
 </section>
@@ -733,12 +751,12 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       <div class="cap rv"><span class="cap-num">06</span><span class="cap-nom">Verificación</span><span class="cap-det">Máquina de medición tridimensional Mitutoyo</span></div>
     </div>
     <div class="piezas">
-      <figure class="foto rv"><picture><source srcset="/img/granformato-1.webp" type="image/webp"><img src="/img/granformato-1.jpg" alt="Conjunto soldado de gran formato amarrado para mecanizar" loading="lazy" decoding="async"></picture>
-        <figcaption><b>Conjunto soldado</b>Amarre sobre bancada</figcaption></figure>
-      <figure class="foto rv d1"><picture><source srcset="/img/maq-bancada.webp" type="image/webp"><img src="/img/maq-bancada.jpg" alt="Bancada de gran recorrido de fresadora de columna móvil" loading="lazy" decoding="async"></picture>
-        <figcaption><b>Bancada</b>Gran recorrido</figcaption></figure>
-      <figure class="foto rv d2"><picture><source srcset="/img/granformato-2.webp" type="image/webp"><img src="/img/granformato-2.jpg" alt="Mecanizado de alojamientos en pieza de gran formato" loading="lazy" decoding="async"></picture>
-        <figcaption><b>En proceso</b>Mecanizado de alojamientos</figcaption></figure>
+      <figure class="foto rv"><picture><source srcset="/img/nave-panoramica.webp" type="image/webp"><img src="/img/nave-panoramica.jpg" alt="Nave de Talleres Luanfra con puente grúa de 10 toneladas" loading="lazy" decoding="async"></picture>
+        <figcaption><b>Nave</b>Puentes grúa de 10 Tn</figcaption></figure>
+      <figure class="foto rv d1"><picture><source srcset="/img/maq-soraluce.webp" type="image/webp"><img src="/img/maq-soraluce.jpg" alt="Fresadora de columna móvil Soraluce con cabezal automático" loading="lazy" decoding="async"></picture>
+        <figcaption><b>Fresadora</b>Columna móvil</figcaption></figure>
+      <figure class="foto rv d2"><picture><source srcset="/img/maq-bancada.webp" type="image/webp"><img src="/img/maq-bancada.jpg" alt="Bancada de mecanizado con utillaje de amarre" loading="lazy" decoding="async"></picture>
+        <figcaption><b>Bancada</b>Utillaje de amarre</figcaption></figure>
     </div>
   </div>
 </section>
