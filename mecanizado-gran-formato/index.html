@@ -602,6 +602,19 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   .hero-panel .hero-maquina img{opacity:1}
   .hero-panel h1,.hero-panel .cuerpo{max-width:none}
 }
+
+/* Fotos con tratamiento del catálogo: blanco y negro con franja roja (2026-11-27) */
+.foto-cat{position:relative;isolation:isolate}
+.foto-cat img{filter:grayscale(1) contrast(1.18) brightness(.92)!important}
+.foto-cat::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(118deg,transparent 0 56%,#CE1F2B 56% 71%,transparent 71%)}
+.foto-cat .dato-rojo{position:absolute;left:0;bottom:0;z-index:2;background:#CE1F2B;color:#fff;
+  padding:16px 20px 15px;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+.foto-cat .dato-rojo b{display:block;font-family:var(--f);font-weight:900;font-size:1.25rem;letter-spacing:-.02em;line-height:1.05;margin-bottom:4px}
+.hero-panel .hero-maquina.foto-cat{border:0;position:absolute}
+.foto.foto-cat:hover img{filter:grayscale(1) contrast(1.18) brightness(.97)!important}
+.foto.foto-cat figcaption{z-index:2}
+@media(max-width:860px){.hero-panel .hero-maquina.foto-cat::before,.hero-panel .hero-maquina .dato-rojo{display:none}}
 </style>
 <style>
 /* Paginas de servicio (2026-11-16) */
@@ -696,9 +709,10 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 
 <!-- ============ HERO (negro) ============ -->
 <header class="hero hero-panel tema t-negro" id="top" data-tema="negro">
-  <div class="hero-maquina" aria-hidden="true">
+  <div class="hero-maquina foto-cat" aria-hidden="true">
     <picture><source srcset="/img/granformato-2.webp" type="image/webp">
       <img src="/img/granformato-2.jpg" alt="" fetchpriority="high" decoding="async"></picture>
+    <span class="dato-rojo"><b>X 10.000 mm</b>Soraluce FP 10000 · mesa de 11 m</span>
   </div>
   <div class="wrap hero-in">
     <span class="marca-sec">[00] — Gran formato · Molina de Segura</span>
@@ -732,7 +746,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">Para piezas redondas grandes disponemos de un <strong>torno CNC de volteo de Ø 950 × 2.000 mm</strong>. Toda la planta está cubierta por <strong>puentes grúa de 10 toneladas</strong>, así que movemos y volteamos la pieza sin sacarla del taller.</p>
       <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">La ventaja para ti: <strong>un solo proveedor</strong> para soldar el conjunto, mecanizarlo ya soldado y verificarlo. Menos transportes entre talleres y un único responsable de la medida final.</p>
       </div>
-      <figure class="foto rv d1 vertical"><picture><source srcset="/img/granformato-1.webp" type="image/webp"><img src="/img/granformato-1.jpg" alt="Estructura soldada de gran tamaño amarrada sobre la bancada" loading="lazy" decoding="async"></picture>
+      <figure class="foto foto-cat rv d1 vertical"><picture><source srcset="/img/granformato-1.webp" type="image/webp"><img src="/img/granformato-1.jpg" alt="Estructura soldada de gran tamaño amarrada sobre la bancada" loading="lazy" decoding="async"></picture>
         <figcaption><b>Conjunto soldado</b>Amarre sobre bancada</figcaption></figure>
     </div>
   </div>

@@ -602,6 +602,19 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   .hero-panel .hero-maquina img{opacity:1}
   .hero-panel h1,.hero-panel .cuerpo{max-width:none}
 }
+
+/* Fotos con tratamiento del catálogo: blanco y negro con franja roja (2026-11-27) */
+.foto-cat{position:relative;isolation:isolate}
+.foto-cat img{filter:grayscale(1) contrast(1.18) brightness(.92)!important}
+.foto-cat::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(118deg,transparent 0 56%,#CE1F2B 56% 71%,transparent 71%)}
+.foto-cat .dato-rojo{position:absolute;left:0;bottom:0;z-index:2;background:#CE1F2B;color:#fff;
+  padding:16px 20px 15px;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+.foto-cat .dato-rojo b{display:block;font-family:var(--f);font-weight:900;font-size:1.25rem;letter-spacing:-.02em;line-height:1.05;margin-bottom:4px}
+.hero-panel .hero-maquina.foto-cat{border:0;position:absolute}
+.foto.foto-cat:hover img{filter:grayscale(1) contrast(1.18) brightness(.97)!important}
+.foto.foto-cat figcaption{z-index:2}
+@media(max-width:860px){.hero-panel .hero-maquina.foto-cat::before,.hero-panel .hero-maquina .dato-rojo{display:none}}
 </style>
 <style>
 /* Paginas de servicio (2026-11-16) */
@@ -704,9 +717,9 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 
 <!-- ============ HERO (negro) ============ -->
 <header class="hero hero-panel tema t-negro" id="top" data-tema="negro">
-  <div class="hero-maquina" aria-hidden="true">
-    <picture><source srcset="/img/nave-panoramica.webp" type="image/webp">
-      <img src="/img/nave-panoramica.jpg" alt="" fetchpriority="high" decoding="async"></picture>
+  <div class="hero-maquina fondo-negro" aria-hidden="true">
+    <picture><source srcset="/img/pinones-pareja.webp" type="image/webp">
+      <img src="/img/pinones-pareja.jpg" alt="" fetchpriority="high" decoding="async"></picture>
   </div>
   <div class="wrap hero-in">
     <span class="marca-sec">[00] — Taller de mecanizado · Región de Murcia</span>
