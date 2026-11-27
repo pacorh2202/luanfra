@@ -561,6 +561,30 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 .srv-lista a:hover{border-color:#0A0B0D;background:#0A0B0D;color:#F2F3F5}
 .srv-lista a.srv-acc{background:#E2231A;border-color:#E2231A;color:#fff}
 .srv-lista a.srv-acc:hover{background:#B81A13;border-color:#B81A13}
+
+/* Pulido de diseño (2026-11-27) */
+.gf-lista li{display:block;position:relative;padding:13px 0 13px 21px}
+.gf-lista li::before{position:absolute;left:0;top:calc(13px + .8em - 3px)}
+.banda-txt .wrap{width:100%}
+.mapa-cab{margin-bottom:24px}
+@media(max-width:560px){
+  .ficha{min-height:0}
+  .ficha p{margin-top:10px}
+  .mapa-cab{margin-bottom:18px}
+}
+
+
+/* Pantallas anchas (2026-11-27) */
+:root{--ancho:1560px;--pad:clamp(20px,4.6vw,76px)}
+.cuerpo{font-size:1rem}
+.cap-det{font-size:.86rem}
+.ficha p{font-size:.88rem}
+.gf-lista li{font-size:.94rem}
+.stat p{font-size:.88rem}
+@media(min-width:1600px){html{font-size:106.25%}}
+@media(min-width:1860px){html{font-size:112.5%}:root{--ancho:1700px}}
+@media(min-width:2300px){html{font-size:125%}:root{--ancho:1960px}}
+
 </style>
 <style>
 /* Paginas de servicio (2026-11-16) */

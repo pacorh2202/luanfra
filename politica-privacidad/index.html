@@ -19,7 +19,9 @@
 html{background:var(--bg)}
 body{font-family:var(--f);background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:900px;margin:0 auto;padding:0 var(--pad)}
+.wrap{max-width:960px;margin:0 auto;padding:0 var(--pad)}
+@media(min-width:1600px){html{font-size:106.25%}}
+@media(min-width:1860px){html{font-size:112.5%}}
 .nav{border-bottom:1px solid var(--rule);padding:18px 0}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none}
