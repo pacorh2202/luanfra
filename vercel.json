@@ -8,12 +8,12 @@
     },
     {
       "source": "/engranajes/",
-      "destination": "/piezas-especiales/",
+      "destination": "/engranajes-pinones-murcia/",
       "permanent": true
     },
     {
       "source": "/pinones/",
-      "destination": "/piezas-especiales/",
+      "destination": "/engranajes-pinones-murcia/",
       "permanent": true
     },
     {
