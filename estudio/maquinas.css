@@ -1,0 +1,54 @@
+.ejes{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;border-block:1px solid #ccd0d5;padding:20px 0}
+.ejes dt{font:600 12px monospace;text-transform:uppercase;letter-spacing:.1em;color:#b72114}
+.ejes dd{margin:5px 0 0;font-weight:720;letter-spacing:-.05em;font-size:clamp(18px,2.1vw,34px)}
+.ejes small{font-size:.53em;letter-spacing:0;color:#505459}
+@media(max-width:960px){
+.caps .cap{grid-template-columns:36px 1fr;gap:8px 12px}
+.caps .cap-det{grid-column:2;display:block;text-align:left;max-width:52ch;font-size:15px}
+}
+.presenta,.nota-fp{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;margin:0 0 42px}
+.presenta h2,.nota-fp h3{margin:0}
+.modelos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,28px)}
+.leyenda{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#535960;margin-bottom:12px}
+.modelo{background:#fff;border-radius:16px;border:1px solid #e3e5e9;overflow:hidden}
+.modelo .lamina button{height:clamp(176px,18vw,276px);display:grid;place-items:center;padding:8px 14px}
+.modelo .lamina img{width:100%;height:100%;max-width:400px;max-height:calc(clamp(176px,18vw,276px) - 16px);object-fit:contain;filter:none;border-radius:0;transition:transform .45s ease}
+.modelo:last-child .lamina img{padding:9px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.modelo .lamina button:hover img{transform:scale(1.035)}}
+.ficha-cnc{padding:0 clamp(16px,1.8vw,32px) 25px}
+.ficha-cnc h3{font-weight:400;font-size:clamp(20px,1.84vw,30px);letter-spacing:-.047em;text-transform:uppercase}
+.ficha-cnc strong{font-weight:850}
+.ficha-cnc .ejes{margin:17px 0;padding:16px 0;border-color:#e0e3e7;gap:6px}
+.ficha-cnc dd{font-size:clamp(18px,1.6vw,26px)}
+.ficha-cnc p{font-size:15px;line-height:1.55;color:#454b52}
+.nota-fp{border-top:1px solid #ccd0d5;margin:46px 0 0;padding-top:36px;align-items:start}
+.nota-fp h3{font-size:clamp(26px,2.5vw,39px);line-height:1.1;letter-spacing:-.045em;max-width:21ch}
+.nota-fp p+p{margin-top:14px}
+@media(max-width:860px){
+.presenta,.nota-fp,.modelos{grid-template-columns:1fr;gap:20px}
+.presenta{margin-bottom:24px}
+.leyenda{font-size:12px}
+.ficha-cnc{padding:0 22px 22px}
+.ficha-cnc h3,.ficha-cnc dd{font-size:23px}
+.modelo .lamina button{height:218px}
+.modelo .lamina img{max-height:202px}
+}
+@media(min-width:620px) and (max-width:860px){.modelo{display:grid;grid-template-columns:1fr 1fr;align-items:center}.ficha-cnc{padding:20px}}
+.modelo .ficha-cnc{padding-top:18px;background:#fff}
+.modelo .ficha-cnc h3{margin:0;padding:0;border:none}
+.modelo{background:#fff}
+#servicio{scroll-margin-top:12px}
+
+#servicio{padding-bottom:clamp(35px,5vw,75px)}
+#capacidades{padding-block:0 clamp(56px,6vw,92px)}
+#capacidades .wrap{padding-top:clamp(35px,4vw,60px);border-top:1px solid #cdd1d6}
+#capacidades .presenta{grid-template-columns:1.04fr .96fr;gap:4%;margin-bottom:28px}
+#capacidades h2{font-size:clamp(36px,4vw,64px)}
+#capacidades .cuerpo{font-size:17px;line-height:1.6}
+#capacidades .lamina button:focus-visible{outline:3px solid #d62a1b;outline-offset:-4px}
+#capacidades .lamina img{border-radius:0}
+#capacidades .ficha-cnc{color:#101114}
+#capacidades .ficha-cnc h3{line-height:1.12}
+#capacidades .ficha-cnc dd{line-height:1.2}
+@media(max-width:860px){#capacidades .presenta{grid-template-columns:1fr;gap:16px}#capacidades .cuerpo{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.modelo .lamina img{transition:none}}

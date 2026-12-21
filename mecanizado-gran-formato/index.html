@@ -182,9 +182,9 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
 /* ============================================================
    TALLERES LUANFRA S.L.
@@ -638,47 +638,66 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 .sv-otras a:hover{background:#0A0B0D;color:#F2F3F5;border-color:#0A0B0D}
 @media (max-width:860px){.sv-dos{grid-template-columns:1fr}.sv-pasos{grid-template-columns:1fr}.sv-otras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "¿Qué tamaño máximo de pieza podéis mecanizar?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "El recorrido de nuestra mayor fresadora es X 10.000 · Y 1.500 · Z 3.000 mm. El tamaño real de la pieza depende de su forma y amarre: envíanos el plano y lo confirmamos."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Podéis soldar y luego mecanizar?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Sí. Soldamos el conjunto en nuestra sección de soldadura y lo mecanizamos ya soldado, en el mismo taller."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Cuánto peso podéis mover?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Toda la planta tiene puentes grúa de 10 toneladas."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Hacéis piezas redondas grandes?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Sí, en torno CNC de volteo de Ø 950 × 2.000 mm."
-   }
-  }
- ]
-}
-</script>
-<link rel="stylesheet" href="/estudio/serie.css"></head>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Trabajáis con empresas de toda España?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Mecanizamos en Molina de Segura (Murcia) para clientes de toda España. Antes de enviar una pieza al taller, indícanos las medidas, el peso y los códigos postales de origen y destino para estudiar el transporte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede mecanizar una pieza de 10 metros en un solo amarre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de las zonas que haya que mecanizar. Los 10 m corresponden al recorrido longitudinal de la fresadora. El cabezal, las herramientas y las sujeciones necesitan espacio. Lo comprobamos con el plano."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo enviar una estructura ya soldada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Envíanos el plano final, las medidas reales y fotos de los apoyos para comprobar si queda material suficiente para el acabado. También podemos soldar y mecanizar el conjunto en el taller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto peso podéis mover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Disponemos de puentes grúa de 10 toneladas. Antes de confirmar la maniobra revisamos el peso, la geometría y los puntos de elevación de la pieza."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué capacidad tenéis para el torneado de gran diámetro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Disponemos de un torno CNC de volteo de Ø 950 × 2.000 mm. Revisamos el diámetro, la longitud y la forma de sujetar la pieza antes de confirmar el trabajo."
+      }
+    }
+  ]
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estudio/serie.css"><style>
+#servicio .cuerpo{margin-bottom:18px}
+.rutas{margin-top:28px;border-top:1px solid #cbd0d5}
+.rutas a{display:block;border-bottom:1px solid #cbd0d5;padding:18px 0}
+.rutas strong{font-size:clamp(17px,1.42vw,23px);color:#ab2117;letter-spacing:-.03em}
+.rutas a:hover strong{text-decoration:underline}
+.rutas span{display:block;font-size:15px;line-height:1.55;color:#454950;margin-top:5px}
+.lamina img{height:auto}
+.sv-pasos strong{display:block;margin-bottom:8px}
+.sv-faq summary{line-height:1.3}
+@media(max-width:960px){.caps .cap{grid-template-columns:36px 1fr;gap:8px 12px}.caps .cap-det{grid-column:2;display:block;text-align:left;max-width:52ch;font-size:15px}}
+</style><link rel="stylesheet" href="/estudio/maquinas.css"></head>
 <body>
 
 <!-- ============ NAV ============ -->
@@ -713,7 +732,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   <div class="wrap hero-in">
     <span class="marca-sec">Molina de Segura · Murcia</span>
     <h1 class="h-xxl">Mecanizado de <br>gran formato <br><span class="perfil">hasta 10 m</span></h1>
-    <p class="cuerpo">Piezas y estructuras que no caben en un taller convencional: <strong>soldamos y mecanizamos el conjunto completo</strong> en Molina de Segura (Murcia).</p>
+    <p class="cuerpo">Desde Molina de Segura (Murcia) mecanizamos <strong>piezas de grandes dimensiones para toda España</strong>. Soldamos, fresamos y verificamos el conjunto en el mismo taller.</p>
     <div class="hero-ctas">
       <a class="btn btn-acc" href="#contacto">Pedir presupuesto
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -737,28 +756,36 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
     <span class="marca-sec rv">[01] — Piezas grandes y pesadas</span>
     <div class="sv-dos">
       <div>
-        <h2 class="h-xl rv" style="margin-bottom:28px">Cuando la pieza<br>no cabe en otro taller</h2>
-      <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">Bancadas, bastidores, estructuras soldadas, cuerpos de máquina o piezas de gran diámetro. En Luanfra tenemos <strong>tres fresadoras de mesa larga, dos Soraluce y una Correa AXIA</strong>; la mayor tiene un recorrido de <strong>X 10.000 · Y 1.500 · Z 3.000 mm</strong>.</p>
-      <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">Consulta cómo trabajamos el <a style="text-decoration:underline" href="/mecanizado-bancadas-estructuras-soldadas/">mecanizado de bancadas y estructuras soldadas</a> y el <a style="text-decoration:underline" href="/fresado-cnc-grandes-dimensiones/">fresado CNC de grandes dimensiones</a>.</p>
-      <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">Para piezas redondas grandes disponemos de un <strong>torno CNC de volteo de Ø 950 × 2.000 mm</strong>. Toda la planta está cubierta por <strong>puentes grúa de 10 toneladas</strong>, así que movemos y volteamos la pieza sin sacarla del taller.</p>
-      <p class="cuerpo rv" style="max-width:62ch;margin-bottom:16px">La ventaja para ti: <strong>un solo proveedor</strong> para soldar el conjunto, mecanizarlo ya soldado y verificarlo. Menos transportes entre talleres y un único responsable de la medida final.</p>
-      </div>
-      <div class="reportaje"><figure class="lamina rv"><button type="button" aria-label="Ampliar foto de la pieza"><img alt="Conjunto cilíndrico en la fresadora de columna móvil" src="/estudio/84-2400.jpg" srcset="/estudio/84-960.jpg 960w, /estudio/84-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 55vw" loading="lazy"></button><figcaption>Conjunto cilíndrico en la fresadora de columna móvil</figcaption></figure></div>
+        <h2 class="h-xl rv" style="margin-bottom:28px">Mecanizado de piezas de grandes dimensiones</h2>
+      <p class="cuerpo rv">¿Qué zonas de la pieza necesitan precisión? En una bancada de ocho metros, por ejemplo, podemos tener que fresar dos apoyos en los extremos o una guía continua. La longitud es la misma, pero cambian la sujeción y el acceso de la herramienta.</p>
+<p class="cuerpo rv">Nuestra mayor fresadora tiene <strong>10 m de recorrido en el eje X</strong>. Para comprobar si podemos trabajar en un solo amarre, revisamos el plano, el peso y las caras que deben quedar alineadas.</p>
+<nav class="rutas rv" aria-label="Servicios para piezas grandes">
+<a href="/mecanizado-bancadas-estructuras-soldadas/"><strong>Bancadas y estructuras soldadas</strong><span>Soldadura del conjunto y mecanizado de apoyos y fijaciones.</span></a>
+<a href="/fresado-cnc-grandes-dimensiones/"><strong>Fresado CNC de grandes dimensiones</strong><span>Cómo estudiamos el amarre y el acceso a guías y alojamientos.</span></a>
+</nav></div>
+<div class="reportaje"><figure class="lamina rv"><button type="button" aria-label="Ampliar foto de la pieza"><img alt="Conjunto cilíndrico en la fresadora de columna móvil" src="/estudio/84-2400.jpg" srcset="/estudio/84-960.jpg 960w, /estudio/84-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 55vw" loading="lazy"></button><figcaption>Conjunto cilíndrico en la fresadora de columna móvil</figcaption></figure></div>
     </div>
   </div>
 </section>
 
-<section class="tema t-negro sec" data-tema="negro" id="capacidades">
+<section class="tema t-blanco sec" data-tema="blanco" id="capacidades">
+<div class="wrap"><div class="presenta rv"><h2 class="h-xl">Tres fresadoras de columna móvil</h2>
+<p class="cuerpo">La Soraluce FP 10000 ofrece el mayor recorrido longitudinal. Para una pieza que requiere hasta 7 m en el eje X, también estudiamos la FLP 8000 y la Correa AXIA según el ancho, los apoyos y el acceso de la herramienta.</p></div><div class="leyenda"><span>Recorridos en milímetros · Catálogo 2026</span><span>Imágenes de los fabricantes</span></div>
+<div class="modelos"><article class="modelo rv"><figure class="lamina"><button type="button" aria-label="Ampliar imagen de Soraluce FP 10000"><img loading="lazy" src="/fresado-cnc-grandes-dimensiones/fabricante-soraluce-fp.jpg" alt="Soraluce FP 10000 · Imagen del fabricante"></button></figure>
+ <div class="ficha-cnc"><h3>Soraluce <strong>FP 10000</strong></h3><dl class="ejes" aria-label="Recorridos en milímetros · Catálogo 2026"><div><dt>Eje X</dt><dd>10.000</dd></div><div><dt>Eje Y</dt><dd>1.500</dd></div><div><dt>Eje Z</dt><dd>3.500</dd></div></dl><p>Cabezal milesimal<br>4.º eje de Ø 1.500 mm</p></div></article><article class="modelo rv"><figure class="lamina"><button type="button" aria-label="Ampliar imagen de Soraluce FLP 8000"><img loading="lazy" src="/fresado-cnc-grandes-dimensiones/fabricante-soraluce-flp.jpg" alt="Soraluce FLP 8000 · Imagen del fabricante"></button></figure>
+ <div class="ficha-cnc"><h3>Soraluce <strong>FLP 8000</strong></h3><dl class="ejes" aria-label="Recorridos en milímetros · Catálogo 2026"><div><dt>Eje X</dt><dd>7.000</dd></div><div><dt>Eje Y</dt><dd>1.300</dd></div><div><dt>Eje Z</dt><dd>2.500</dd></div></dl><p>Cabezal automático de 2,5°<br>4.º eje de Ø 1.500 mm</p></div></article><article class="modelo rv"><figure class="lamina"><button type="button" aria-label="Ampliar imagen de Correa AXIA"><img loading="lazy" src="/fresado-cnc-grandes-dimensiones/correa-axia-blanco.jpg" alt="Correa AXIA · Imagen del fabricante"></button></figure>
+ <div class="ficha-cnc"><h3>Correa <strong>AXIA</strong></h3><dl class="ejes" aria-label="Recorridos en milímetros · Catálogo 2026"><div><dt>Eje X</dt><dd>7.000</dd></div><div><dt>Eje Y</dt><dd>1.500</dd></div><div><dt>Eje Z</dt><dd>2.500</dd></div></dl><p>Cabezal ortogonal milesimal<br>4.º eje de Ø 800 mm</p></div></article></div>
+</div></section><section class="tema t-negro sec" data-tema="negro" id="otros-medios">
   <div class="wrap">
     <span class="marca-sec rv">[02] — Capacidad</span>
-    <h2 class="h-xl rv" style="margin-bottom:clamp(40px,5vw,72px)">Medios para<br><span class="sangria">piezas de toneladas</span></h2>
+    <h2 class="h-xl rv" style="margin-bottom:clamp(40px,5vw,72px)">Torneado, soldadura<br><span class="sangria">y elevación</span></h2>
     <div class="caps">
-      <div class="cap rv"><span class="cap-num">01</span><span class="cap-nom">Columna móvil</span><span class="cap-det">X 10.000 · Y 1.500 · Z 3.000 mm en la mayor; cabezal ortogonal automático de 0,1° y 6.000 rpm</span></div>
-      <div class="cap rv"><span class="cap-num">02</span><span class="cap-nom">Torno de volteo</span><span class="cap-det">Ø 950 × 2.000 mm para piezas de gran diámetro</span></div>
-      <div class="cap rv"><span class="cap-num">03</span><span class="cap-nom">Puentes grúa</span><span class="cap-det">10 toneladas en toda la planta</span></div>
-      <div class="cap rv"><span class="cap-num">04</span><span class="cap-nom">Soldadura propia</span><span class="cap-det">Sección de soldadura conforme a las normativas vigentes; mecanizamos el conjunto ya soldado</span></div>
-      <div class="cap rv"><span class="cap-num">05</span><span class="cap-nom">Fresado en 5 ejes</span><span class="cap-det">Dos fresadoras Correa de 5 ejes para geometrías complejas en una sola amarrada</span></div>
-      <div class="cap rv"><span class="cap-num">06</span><span class="cap-nom">Verificación</span><span class="cap-det">Máquina de medición tridimensional Mitutoyo</span></div>
+
+      <div class="cap rv"><span class="cap-num">01</span><span class="cap-nom">Torno de volteo</span><span class="cap-det">Ø 950 × 2.000 mm para piezas de gran diámetro</span></div>
+      <div class="cap rv"><span class="cap-num">02</span><span class="cap-nom">Puentes grúa</span><span class="cap-det">Puentes grúa de 10 t. Revisamos el peso y los puntos de elevación de cada conjunto.</span></div>
+      <div class="cap rv"><span class="cap-num">03</span><span class="cap-nom">Soldadura propia</span><span class="cap-det">Soldamos el bastidor y mecanizamos las superficies de montaje en el mismo taller.</span></div>
+      <div class="cap rv"><span class="cap-num">04</span><span class="cap-nom">Fresado en 5 ejes</span><span class="cap-det">Dos fresadoras Correa de 5 ejes para geometrías complejas en una sola amarrada</span></div>
+      <div class="cap rv"><span class="cap-num">05</span><span class="cap-nom">Verificación</span><span class="cap-det">Máquina de medición tridimensional Mitutoyo</span></div>
     </div>
     <div class="album"><figure class="lamina rv"><button type="button" aria-label="Ampliar foto de la pieza"><img alt="Cordón de soldadura y cara lateral mecanizada" src="/estudio/64-2400.jpg" srcset="/estudio/64-960.jpg 960w, /estudio/64-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 55vw" loading="lazy"></button><figcaption>Cordón de soldadura y cara lateral mecanizada</figcaption></figure><figure class="lamina rv"><button type="button" aria-label="Ampliar foto de la pieza"><img alt="Detalle de los alojamientos y las superficies de apoyo" src="/estudio/47-2400.jpg" srcset="/estudio/47-960.jpg 960w, /estudio/47-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 55vw" loading="lazy"></button><figcaption>Detalle de los alojamientos y las superficies de apoyo</figcaption></figure></div>
   </div>
@@ -767,30 +794,14 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 <section class="tema t-blanco sec" data-tema="blanco" id="como">
   <div class="wrap">
     <span class="marca-sec rv">[03] — Cómo pedir presupuesto</span>
-    <h2 class="h-l rv" style="margin-bottom:28px">Qué necesitamos para presupuestar</h2>
+    <h2 class="h-l rv" style="margin-bottom:28px">Cómo pedir presupuesto desde cualquier punto de España</h2>
     <ol class="sv-pasos">
-      <li class="rv cuerpo"><strong>Plano</strong> de la pieza o del conjunto (PDF, DWG o STEP).</li>
-      <li class="rv cuerpo"><strong>Medidas exteriores</strong> (largo × ancho × alto) y <strong>peso aproximado</strong>.</li>
-      <li class="rv cuerpo"><strong>Material</strong> y si hay que soldar el conjunto o solo mecanizarlo.</li>
-    </ol>
+<li class="rv cuerpo"><strong>Plano y tolerancias.</strong> Envía el plano acotado en PDF o DWG y, si lo tienes, el modelo STEP. Señala las caras que hay que mecanizar.</li>
+<li class="rv cuerpo"><strong>Medidas y peso.</strong> Indica largo, ancho, alto, peso aproximado y material. Aclara si el conjunto ya está soldado.</li>
+<li class="rv cuerpo"><strong>Destino y cantidad.</strong> Indica cuántas unidades necesitas y el código postal de entrega. Estudiamos el transporte según la pieza y el destino.</li></ol>
     <span class="marca-sec rv">[04] — Preguntas frecuentes</span>
     <div class="sv-faq rv" style="max-width:860px;margin:18px 0 64px">
-      <details>
-        <summary>¿Qué tamaño máximo de pieza podéis mecanizar?</summary>
-        <p class="cuerpo">El recorrido de nuestra mayor fresadora es X 10.000 · Y 1.500 · Z 3.000 mm. El tamaño real de la pieza depende de su forma y amarre: envíanos el plano y lo confirmamos.</p>
-      </details>
-      <details>
-        <summary>¿Podéis soldar y luego mecanizar?</summary>
-        <p class="cuerpo">Sí. Soldamos el conjunto en nuestra sección de soldadura y lo mecanizamos ya soldado, en el mismo taller.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto peso podéis mover?</summary>
-        <p class="cuerpo">Toda la planta tiene puentes grúa de 10 toneladas.</p>
-      </details>
-      <details>
-        <summary>¿Hacéis piezas redondas grandes?</summary>
-        <p class="cuerpo">Sí, en torno CNC de volteo de Ø 950 × 2.000 mm.</p>
-      </details>
+      <details><summary>¿Trabajáis con empresas de toda España?</summary><p class="cuerpo">Sí. Mecanizamos en Molina de Segura (Murcia) para clientes de toda España. Antes de enviar una pieza al taller, indícanos las medidas, el peso y los códigos postales de origen y destino para estudiar el transporte.</p></details><details><summary>¿Se puede mecanizar una pieza de 10 metros en un solo amarre?</summary><p class="cuerpo">Depende de las zonas que haya que mecanizar. Los 10 m corresponden al recorrido longitudinal de la fresadora. El cabezal, las herramientas y las sujeciones necesitan espacio. Lo comprobamos con el plano.</p></details><details><summary>¿Puedo enviar una estructura ya soldada?</summary><p class="cuerpo">Sí. Envíanos el plano final, las medidas reales y fotos de los apoyos para comprobar si queda material suficiente para el acabado. También podemos soldar y mecanizar el conjunto en el taller.</p></details><details><summary>¿Cuánto peso podéis mover?</summary><p class="cuerpo">Disponemos de puentes grúa de 10 toneladas. Antes de confirmar la maniobra revisamos el peso, la geometría y los puntos de elevación de la pieza.</p></details><details><summary>¿Qué capacidad tenéis para el torneado de gran diámetro?</summary><p class="cuerpo">Disponemos de un torno CNC de volteo de Ø 950 × 2.000 mm. Revisamos el diámetro, la longitud y la forma de sujetar la pieza antes de confirmar el trabajo.</p></details>
     </div>
     <span class="marca-sec rv">[05] — Otros servicios</span>
     <nav class="sv-otras" aria-label="Otros servicios">
@@ -809,7 +820,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   <div class="wrap sec" id="contacto">
     <span class="marca-sec rv">[06] — Contacto</span>
     <h2 class="h-xl rv">Hablemos<br><span class="sangria">de tu pieza</span></h2>
-    <p class="cuerpo rv d1" style="margin-top:22px;max-width:48ch">Envíanos el plano o la muestra y te preparamos un presupuesto sin compromiso.</p>
+    <p class="cuerpo rv d1" style="margin-top:22px;max-width:48ch"><a style="text-decoration:underline" href="mailto:operaciones@luanfra.com?subject=Presupuesto%20de%20gran%20formato">Envía el plano por correo</a> o describe la pieza en el formulario. Indica las medidas, el peso y el destino.</p>
     <div class="cont-grid">
       <ul class="datos rv">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -839,7 +850,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
         <label for="f-tel">Teléfono <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
         <input id="f-tel" name="telefono" type="tel" autocomplete="tel">
         <label for="f-msg">¿Qué necesitas mecanizar?</label>
-        <textarea id="f-msg" name="mensaje" required placeholder="Describe la pieza, el material y la cantidad."></textarea>
+        <textarea id="f-msg" name="mensaje" required placeholder="Medidas, peso, material, cantidad y código postal de destino."></textarea>
         <button class="btn" type="submit">Enviar consulta</button>
         <div class="aviso" id="aviso" role="status"></div>
         <p class="nota">Respondemos en horario laboral. También puedes llamarnos al 968 38 94 01.</p>
