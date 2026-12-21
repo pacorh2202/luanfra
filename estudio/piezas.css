@@ -1,0 +1,33 @@
+.cine.especial{background:#000}
+.cine.especial .escena,.cine.recambio .escena{inset:0 3% 0 auto;width:55%;display:grid;place-items:center;mask-image:none}
+.cine:is(.especial,.recambio) .escena img{width:100%;height:100%;position:absolute;object-fit:contain;filter:none;mask-image:linear-gradient(to bottom,transparent 1%,black 14%,black 80%,transparent 98%)}
+.cine:is(.especial,.recambio) .escena:after{display:none}
+.cine.recambio .escena img{mask-image:linear-gradient(90deg,transparent 1%,black 17%,black 83%,transparent 99%),linear-gradient(transparent 2%,black 12%,black 81%,transparent 95%);mask-composite:intersect}
+.cine.recambio h1{font-size:min(5.85vw,88px)}
+.cine.muestra .escena img{object-position:72% center}
+.reportaje{width:min(100%,520px);justify-self:center}
+.serie3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:55px}
+.lamina button:focus-visible{outline:3px solid #ec3526;outline-offset:4px}
+.lamina button{overflow:hidden;border-radius:12px}
+#visor{padding:0}
+#visor p{max-width:90vw}
+@media(max-width:960px){
+.caps .cap{grid-template-columns:36px 1fr;gap:8px 12px}
+.caps .cap-det{grid-column:2;display:block;text-align:left;max-width:52ch;font-size:15px}
+}
+@media(max-width:860px){
+.cine:is(.especial,.recambio) .escena{position:relative;inset:auto;width:100%;height:clamp(310px,88vw,485px);aspect-ratio:auto}
+.cine.recambio h1{font-size:min(11.25vw,76px)}
+.cine.muestra .escena{aspect-ratio:2000/1265}
+.cine .hero-in{width:100%}
+}
+@media(max-width:640px){.serie3{grid-template-columns:1fr;gap:32px}.serie3 .lamina{width:100%;max-width:420px;justify-self:center}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.lamina img{transition:transform .65s ease}.lamina button:hover img{transform:scale(1.025)}}
+.cine:is(.especial,.recambio) .escena img{
+  position:relative;width:auto;height:auto;max-height:100%;max-width:100%;
+  mask-image:linear-gradient(90deg,transparent 0%,black 10%,black 89%,transparent 100%),linear-gradient(transparent 1%,black 9%,black 86%,transparent 99%);
+  mask-composite:intersect
+}
+.cine:is(.especial,.recambio) .escena{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+@media(min-width:861px){.cine:is(.especial,.recambio) .escena{top:4%;bottom:4%}}
+.lamina img{aspect-ratio:3/4;height:auto}
