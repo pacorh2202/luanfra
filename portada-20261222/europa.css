@@ -1,0 +1,53 @@
+#alcance.atlas{--room:calc(100svh - 106px);min-height:min(50vw,var(--room));padding-block:clamp(28px,5svh,78px);background:#090a0d;scroll-margin-top:94px}
+#alcance.atlas h2{font-size:clamp(43px,min(5vw,10svh),94px)}
+#alcance.atlas p{font-size:clamp(16px,min(1.31vw,2.4svh),21px);line-height:1.55}
+#alcance.atlas figure{background:radial-gradient(ellipse 42% 52% at 66% 53%,#2637445c,transparent)}
+#alcance.atlas .mundo{mask-image:linear-gradient(90deg,transparent 13%,#000 41%,#000 89%,transparent 100%),linear-gradient(transparent,#000 15%,#000 86%,transparent);mask-composite:intersect}
+#alcance.atlas .pais{fill:#1e2732;stroke:#49566a}
+#alcance.atlas .espana{fill:#394657;stroke:#8695ab}
+#alcance.atlas .rutas{animation:none;stroke-dasharray:none;stroke:#ff594e;stroke-width:1.7;fill:none;pointer-events:none}
+#alcance .rutas path{vector-effect:non-scaling-stroke;stroke-width:1.25;stroke-linecap:round}
+#alcance .punto{transition:fill .25s,r .25s}
+#alcance .punto:is(:hover,:focus-visible,.hot){fill:#ff4534;stroke:white;r:9;filter:drop-shadow(0 0 6px #ff392b)}
+#alcance .sede{fill:white;stroke:#ff392b;stroke-width:5}
+#alcance .halo{transform-box:fill-box;transform-origin:center;fill:#ff392b}
+#alcance.atlas figcaption{bottom:4%;background:transparent}
+@media(min-width:801px) and (max-height:660px){
+#alcance.atlas{padding-block:20px}
+#alcance.atlas p{font-size:15px;margin-block:14px}
+#alcance .marca-sec{margin-bottom:15px}
+}
+@media(max-width:800px){
+#alcance.atlas{padding:clamp(24px,4svh,48px) 0 0;min-height:0;scroll-margin-top:76px}
+#alcance.atlas h2{font-size:clamp(34px,8.8vw,56px);max-width:100%}
+#alcance.atlas .marca-sec{margin-bottom:15px}
+#alcance.atlas p{font-size:clamp(14px,3.8vw,17px);margin:14px 0}
+#alcance.atlas figure{height:clamp(270px,min(88vw,48svh),550px);width:100%;background:radial-gradient(ellipse 65% 48% at center,#25334366,transparent)}
+#alcance.atlas .mundo{mask-image:linear-gradient(90deg,transparent,#000 10%,#000 91%,transparent),linear-gradient(transparent,#000 15%,#000 84%,transparent)}
+#alcance.atlas figcaption{bottom:0}
+#alcance .rutas path{stroke-width:.9}
+}
+@media(prefers-reduced-motion:no-preference){
+#alcance.vivo .rutas path{stroke-dasharray:1 1;animation:trazar 1.65s cubic-bezier(.27,.58,.29,1) var(--delay) both}
+#alcance.vivo .punto{animation:encender .5s ease-out var(--delay) both}
+#alcance.vivo .halo{animation:origen 2.7s ease-out 2}
+#alcance.vivo .country{animation:encender .75s .7s both}
+#alcance.vivo figure{animation:aparecer 1.2s ease-out both}
+@keyframes trazar{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes encender{from{opacity:0}to{opacity:1}}
+@keyframes origen{0%{transform:scale(.48);opacity:.85}95%{transform:scale(1.85);opacity:0}100%{opacity:0}}
+@keyframes aparecer{from{opacity:.2;transform:scale(.985)}to{opacity:1;transform:none}}
+}
+@media(max-width:800px) and (max-height:730px){
+ #alcance.atlas{padding-top:12px}
+ #alcance.atlas .marca-sec{margin-bottom:8px}
+ #alcance.atlas h2{font-size:min(8.7vw,34px)}
+ #alcance.atlas p{margin:8px 0;line-height:1.35}
+ #alcance.atlas figure{height:clamp(225px,42svh,310px)}
+ #alcance.atlas figcaption{font-size:10px;padding:2px 6px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #alcance.atlas{scroll-margin-top:114px;--room:calc(100svh - 120px)}
+}
+#alcance.atlas .rutas path{stroke:#ff5145;stroke-width:1.45}
+@media(max-width:800px){#alcance.atlas .rutas path{stroke-width:1}}

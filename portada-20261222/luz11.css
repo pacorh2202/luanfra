@@ -1,0 +1,13 @@
+@media(min-width:801px){
+ #taller.film .frame:nth-of-type(3)>img{width:60%;height:auto;max-height:92%;object-fit:contain;right:1.2%;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 11%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}
+ #taller.film .frame:nth-of-type(3):before{background:none}
+}
+@media(max-width:800px){
+ #taller.film .frame:nth-of-type(3)>img{width:94%;right:3%;height:auto;top:32px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 90%,transparent);mask-composite:intersect}
+}
+@media(prefers-reduced-motion:no-preference){
+ #alcance.listo:not(.vivo) :is(.rutas,.punto,.country){opacity:0}
+ #alcance.vivo .rutas path{animation-duration:2.35s;animation-timing-function:cubic-bezier(.33,.3,.26,1)}
+ #alcance.vivo .halo{animation-duration:2.95s}
+ #alcance.vivo figure{animation:none}
+}

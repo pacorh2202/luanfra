@@ -1,0 +1,65 @@
+.marca-sec,#taller .marca-sec,.atlas .marca-sec,.hall .marca-sec{display:flex;align-items:center;gap:12px;font:500 12px/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:inherit;margin:0 0 25px}
+.marca-sec:before{content:"";width:28px;height:2px;background:#fa392b;flex:none}
+#taller .marca-sec{position:absolute;top:8%;left:6%;z-index:3;color:white}
+.piezas .foto{background:#070709}
+.piezas .foto img{filter:none!important}
+#maquinaria{padding-bottom:0}
+#maquinaria .wrap>.h-xl{font-size:clamp(43px,6.6vw,112px);letter-spacing:-.065em;line-height:.95}
+#maquinaria .wrap>.h-xl br{display:none}
+#maquinaria .wrap>.h-xl .sangria{padding:0;margin:0 0 0 .22em;display:inline}
+.expositor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ccd1d5;border:1px solid #ccd1d5}
+.expositor article{padding:clamp(14px,1.9vw,36px);background:#fff;color:#0d1015}
+.lamina8{aspect-ratio:1.55;display:grid;place-items:center}
+.lamina8 img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .65s ease}
+.expositor article:hover img{transform:translateY(-5px) scale(1.035)}
+.expositor h3{margin:18px 0;font:720 clamp(20px,2.1vw,39px)/1.08 var(--f);letter-spacing:-.05em}
+.expositor dl{display:flex;justify-content:space-between;border-top:1px solid #d5d9de;padding:18px 0}
+.expositor dt{font:500 11px var(--mono);text-transform:uppercase;color:#b21913;margin-bottom:6px}
+.expositor dd{font:730 clamp(15px,1.38vw,26px) var(--f);letter-spacing:-.045em}
+.expositor small{font-size:11px;color:#444}
+.expositor p,.pie8{font-size:14px;line-height:1.6;color:#4e5864}
+.pie8{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 36px}
+.pie8 a{color:#aa1710;border-bottom:1px solid}
+.resto8 summary{background:#101216;color:white;display:flex;justify-content:space-between;padding:22px 26px;cursor:pointer;font-weight:600;align-items:center}
+.resto8 summary:after{content:'+';font:24px var(--mono)}
+.resto8[open] summary:after{content:'−'}
+#alcance.atlas{position:relative;display:flex;align-items:center;min-height:51vw;padding:6vw;background:#0a0c10;isolation:isolate;overflow:hidden}
+#alcance.atlas>div{width:36%;pointer-events:none}
+#alcance.atlas details{pointer-events:auto}
+#alcance.atlas summary{font-weight:600;display:inline-block;border-bottom:1px solid #fa392b;padding-bottom:4px}
+#alcance.atlas details:not([open]) summary:after{content:'  +'}
+#alcance.atlas details[open] summary:after{content:'  −'}
+#alcance.atlas figure{position:absolute;inset:0;z-index:-1;margin:0;background:radial-gradient(ellipse at 68% 50%,#26323f55,transparent 65%)}
+#alcance.atlas .mundo{height:100%;width:100%;max-height:none;mask-image:linear-gradient(90deg,transparent 12%,#000 41%);background:radial-gradient(#9aa3b522 1px,transparent 1px) 0 0/14px 14px}
+#alcance.atlas figcaption{position:absolute;bottom:2%;right:5%;padding:8px 13px;color:white;background:#090a0dba;border-radius:4px}
+#alcance .country{font-size:25px}
+@media(max-width:1000px){.expositor small{display:block}.expositor p{font-size:13px}}
+@media(max-width:800px){
+#maquinaria .wrap>.h-xl br{display:block}
+#maquinaria .wrap>.h-xl .sangria{margin:0}
+.expositor{grid-template-columns:1fr}
+.expositor article{padding:24px}
+.expositor small{display:inline}
+.expositor h3{font-size:28px}.expositor dd{font-size:20px}
+.lamina8{max-height:250px;aspect-ratio:auto;height:56vw}
+#alcance.atlas{display:flex;flex-direction:column;align-items:stretch;padding:56px 0 0;gap:0}
+#alcance.atlas>div{width:100%;padding:0 6%}
+#alcance.atlas figure{position:relative;width:100%;height:85vw;z-index:auto}
+#alcance.atlas .mundo{mask-image:linear-gradient(transparent,#000 10%);height:100%}
+#alcance .country{font-size:37px}
+#alcance.atlas figcaption{font-size:12px;bottom:1%;right:3%}
+#taller .marca-sec{top:18px;left:5%;background:#000b;padding:7px 10px;font-size:10px}
+.marca-sec,.atlas .marca-sec,.hall .marca-sec{font-size:10px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){.lamina8 img{transition:none}}
+em:before{display:none}
+#alcance.atlas>div{pointer-events:auto}
+@media(min-width:801px){#alcance.atlas>div{width:34%}#alcance .country{font-size:23px}
+#taller .frame:nth-of-type(2)>img{object-position:44% 43%}
+#taller .frame:nth-of-type(3)>img{object-position:50% 30%}
+#taller .frame:nth-of-type(4)>img{object-position:center 25%}
+#taller .frame:nth-of-type(4) h3{max-width:8ch}}
+.frame:not(:first-of-type):after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent 77%,#07111d38),linear-gradient(0deg,#080b12a6,transparent 28%)}
+#taller .frame:nth-of-type(2):before{background:linear-gradient(90deg,#090b10 28%,#090b10ed 33%,#090b1077 51%,transparent 69%),linear-gradient(180deg,#07111d66,transparent 32%)}
+@media(max-width:800px){#taller .frame:nth-of-type(2):before{background:linear-gradient(0deg,#0b0d10,transparent)}}
+#maquinaria,#alcance,#taller,#torneado{scroll-margin-top:80px}

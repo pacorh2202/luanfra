@@ -1,0 +1,15 @@
+.hero .h-xxl .ubicacion{color:#ff483b;font-weight:770;letter-spacing:-.04em}
+@property --avance{syntax:"<percentage>";inherits:true;initial-value:0%}
+#taller.film{touch-action:pan-y pinch-zoom}
+#taller.film .strip{--space:56px;display:grid;grid-template-columns:repeat(4,1fr) var(--space);gap:0;width:min(30%,460px);color:white;isolation:isolate}
+#taller.film .strip button:not(.stop){width:100%;height:48px;aspect-ratio:auto;background:none;border:0;border-radius:0;color:#aab1bd;opacity:1;font:500 13px var(--mono);letter-spacing:.08em;padding-bottom:19px;position:relative}
+#taller.film .strip button:not(.stop):after{content:"";position:absolute;inset:auto 0 4px;height:7px;background:repeating-linear-gradient(90deg,#ffffff52 0 1px,transparent 1px 10%)}
+#taller.film .strip button[aria-pressed=true],#taller.film .strip button:hover{color:white}
+#taller.film .strip:before{content:"";position:absolute;width:calc((100% - var(--space))/4);height:2px;bottom:2px;background:linear-gradient(90deg,#ff493b var(--avance),#ff493b77 var(--avance));transform:translateX(calc(var(--pos)*100%));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#taller.film .strip button[aria-pressed=true]:after{background:linear-gradient(#ff493b,#ff493b) center bottom/3px 11px no-repeat,repeating-linear-gradient(90deg,#fff8 0 1px,transparent 1px 10%) bottom/100% 7px no-repeat;height:12px}
+#taller .strip .stop{justify-self:end;border:0;background:none;color:white}
+#taller .strip .stop:before{content:"";width:11px;height:14px;border-inline:3px solid currentColor}
+#taller .strip .stop[data-play=false]:before{width:0;height:0;border:8px solid transparent;border-left:12px solid white;margin-left:10px}
+#taller .strip button:focus-visible{outline:2px solid white;outline-offset:1px}
+@media(max-width:800px){#taller.film .strip{width:min(88%,410px)}}
+@media(prefers-reduced-motion:reduce){#taller.film .strip:before{transition:none}}
