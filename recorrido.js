@@ -1,7 +1,15 @@
+/* altura estable de la pantalla: no cambia cuando el navegador del móvil esconde su barra */
+const altoFijo=(()=>{
+ const regla=document.createElement('div');
+ regla.setAttribute('aria-hidden','true');
+ regla.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+ document.body.append(regla);
+ return ()=>regla.offsetHeight||innerHeight;
+})();
 (()=>{
  const $=s=>document.querySelector(s);
  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
- const fits=matchMedia('(min-height:590px)');
+ const fits={get matches(){return altoFijo()>=540}};
  const clamp=n=>Math.min(1,Math.max(0,n));
  const smooth=n=>{const t=clamp(n);return t*t*(3-2*t)};
  const prop=(node,key,value)=>node.style.setProperty('--'+key,value);
@@ -110,7 +118,9 @@
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',schedule);
  addEventListener('pageshow',schedule);
- motion.addEventListener('change',setup);fits.addEventListener('change',setup);
+ motion.addEventListener('change',setup);
+ let fitted=fits.matches;
+ addEventListener('resize',()=>{if(fitted!==fits.matches){fitted=fits.matches;setup()}});
  document.fonts.ready.then(schedule);
  setup();
 })();
@@ -144,7 +154,6 @@
   photos.forEach((photo,i)=>{
    const img=photo.querySelector('img'),w=img.clientWidth,h=img.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;
    if(!w||!h||!nw)return;
-   if(!photo.style.getPropertyValue('--fondo'))photo.style.setProperty('--fondo',`url("${img.currentSrc||img.src}")`);
    const k=Math.max(w/nw,h/nh);
    const place=(box,size,f)=>Math.min(0,Math.max(box-size,box/2-size*f));
    // en ordenador el lado izquierdo se funde con el texto: el centro visible queda algo a la derecha
@@ -154,6 +163,12 @@
   });
  }
  photos.forEach(photo=>photo.querySelector('img').addEventListener('load',frameUp));
+ // las cuatro fotos se descargan y preparan antes de llegar: ninguna se abre a mitad de un corte
+ new IntersectionObserver((entries,watcher)=>{
+  if(!entries.some(e=>e.isIntersecting))return;
+  watcher.disconnect();
+  photos.forEach(photo=>{const img=photo.querySelector('img');img.loading='eager';img.decode?.().catch(()=>{})});
+ },{rootMargin:'150% 0px'}).observe(root);
  function show(index,p){
   if(index!==at)cut(index<at,index);
   at=index;
@@ -178,7 +193,7 @@
  function measure(){
   top=Math.round(nav.getBoundingClientRect().height);
   root.style.setProperty('--nav-taller',top+'px');
-  root.classList.toggle('fijada',motion.matches&&innerHeight-top>=(innerWidth>innerHeight?250:480));
+  root.classList.toggle('fijada',motion.matches&&altoFijo()-top>=(innerWidth>altoFijo()?250:470));
   travel=root.classList.contains('fijada')?root.offsetHeight-panel.offsetHeight:0;
   if(travel)paint();else show(at,(at+1)/photos.length);
   frameUp();
@@ -251,7 +266,7 @@
   zone.classList.toggle('fijada',on);map.classList.toggle('guiado',on);
   // si la sección es más alta que la pantalla, se para con el mapa a la vista
   const abierto=map.querySelector('details')?.open; // con la lista abierta no se mueve lo que se está leyendo
-  top=Math.round(abierto?nav.offsetHeight:Math.min(nav.offsetHeight,innerHeight-map.offsetHeight));
+  top=Math.round(abierto?nav.offsetHeight:Math.min(nav.offsetHeight,altoFijo()-map.offsetHeight));
   zone.style.setProperty('--tope',top+'px');
   travel=on?zone.offsetHeight-map.offsetHeight:0;
   last=-1;paint();
