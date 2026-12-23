@@ -135,18 +135,32 @@ const altoFijo=(()=>{
  let at=0,top=0,travel=0,frame=0,start=null;
  const edge=document.createElement('i');
  edge.className='visita-filo';edge.setAttribute('aria-hidden','true');panel.append(edge);
- function cut(back,to){
-  root.classList.add('pasando');root.classList.toggle('atras',back);
-  if(!motion.matches)return;
-  // foto y filo comparten reloj y curva: el filo va siempre pegado al corte
-  const time={duration:750,easing:'cubic-bezier(.65,0,.15,1)'},hidden=back?'inset(0 100% 0 0)':'inset(0 0 0 100%)';
-  [edge,...photos].forEach(n=>n.getAnimations().forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()}));
-  const pair=[
-   photos[to].animate([{clipPath:hidden},{clipPath:'inset(0 0 0 0)'}],time),
-   edge.animate([{left:back?'0%':'100%',opacity:1},{left:back?'100%':'0%',opacity:1}],time)
-  ];
-  const now=document.timeline.currentTime;
-  pair.forEach(a=>a.startTime=now);
+ // Un solo filo con posición propia (0 = primera foto, 3 = última; 1,4 = la tercera entrando al 40 %).
+ // Persigue a la foto que toca y sigue siempre desde donde está: por rápido que se deslice, nunca salta.
+ const last=photos.length-1,soft=n=>{const t=Math.min(1,Math.max(0,n));return t*t*(3-2*t)};
+ let pos=0,speed=0,clock=0,run=0;
+ function place(){
+  const under=Math.min(last,Math.floor(pos)),part=pos-under;
+  photos.forEach((photo,i)=>{
+   const shown=i===under||(part>0&&i===under+1),s=photo.style;
+   s.visibility=shown?'visible':'hidden';
+   s.clipPath=shown&&i>under?`inset(0 0 0 ${(100*(1-part)).toFixed(2)}%)`:'none';
+   s.setProperty('--entra',i>under?soft((part-.3)/.65).toFixed(3):'1');
+  });
+  edge.style.opacity=part>0?'1':'0';
+  edge.style.transform=`translateX(${(panel.clientWidth*(1-part)).toFixed(1)}px)`;
+ }
+ function step(now){
+  const dt=Math.min(.05,Math.max(0,(now-clock)/1000)),w=10;clock=now;
+  const x=pos-at,c=speed+w*x,e=Math.exp(-w*dt);
+  pos=Math.min(last,Math.max(0,at+(x+c*dt)*e));speed=(speed-w*c*dt)*e;
+  if(Math.abs(pos-at)<.004&&Math.abs(speed)<.08){pos=at;speed=0;run=0}
+  else run=requestAnimationFrame(step);
+  place();
+ }
+ function chase(){
+  if(!motion.matches){cancelAnimationFrame(run);run=0;pos=at;speed=0;place();return}
+  if(!run&&pos!==at){clock=performance.now();run=requestAnimationFrame(step)}
  }
  // centro de la pieza en cada foto (proporción de ancho y alto): el encuadre la deja siempre centrada
  const focus=[[.5,.5],[.481,.535],[.5,.52],[.558,.5]];
@@ -155,10 +169,10 @@ const altoFijo=(()=>{
    const img=photo.querySelector('img'),w=img.clientWidth,h=img.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;
    if(!w||!h||!nw)return;
    const k=Math.max(w/nw,h/nh);
-   const place=(box,size,f)=>Math.min(0,Math.max(box-size,box/2-size*f));
+   const centre=(box,size,f)=>Math.min(0,Math.max(box-size,box/2-size*f));
    // en ordenador el lado izquierdo se funde con el texto: el centro visible queda algo a la derecha
    const side=w<panel.clientWidth-2?w*.05:0;
-   const x=Math.min(0,Math.max(w-nw*k,place(w,nw*k,focus[i][0])+side)),y=place(h,nh*k,focus[i][1]);
+   const x=Math.min(0,Math.max(w-nw*k,centre(w,nw*k,focus[i][0])+side)),y=centre(h,nh*k,focus[i][1]);
    img.style.objectPosition=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
   });
  }
@@ -170,8 +184,7 @@ const altoFijo=(()=>{
   photos.forEach(photo=>{const img=photo.querySelector('img');img.loading='eager';img.decode?.().catch(()=>{})});
  },{rootMargin:'150% 0px'}).observe(root);
  function show(index,p){
-  if(index!==at)cut(index<at,index);
-  at=index;
+  at=index;chase();
   photos.forEach((photo,i)=>{
    const hide=String(i!==index);
    if(photo.getAttribute('aria-hidden')!==hide)photo.setAttribute('aria-hidden',hide);
@@ -179,7 +192,7 @@ const altoFijo=(()=>{
    if(button.getAttribute('aria-pressed')!==String(i===index))button.setAttribute('aria-pressed',String(i===index));
    const part=i<index?1:i>index?0:Math.min(1,.12+.88*(p*photos.length-i));
    button.style.setProperty('--leido',part);
-   if(i===index)photo.style.setProperty('--avance',Math.min(1,Math.max(0,p*photos.length-i)).toFixed(3));
+   photo.style.setProperty('--avance',Math.min(1,Math.max(0,p*photos.length-i)).toFixed(3));
   });
  }
  function paint(){
@@ -188,7 +201,9 @@ const altoFijo=(()=>{
   const r=root.getBoundingClientRect();
   if(r.top>innerHeight||r.bottom<0)return;
   const p=Math.max(0,Math.min(1,(top-r.top)/travel));
-  show(Math.min(photos.length-1,Math.floor(p*photos.length)),p);
+  // un pequeño margen en cada frontera evita que la foto vaya y venga con el dedo quieto
+  const raw=p*photos.length;
+  show(Math.abs(raw-at-.5)<.55?at:Math.min(last,Math.floor(raw)),p);
  }
  function measure(){
   top=Math.round(nav.getBoundingClientRect().height);
@@ -196,7 +211,7 @@ const altoFijo=(()=>{
   root.classList.toggle('fijada',motion.matches&&altoFijo()-top>=(innerWidth>altoFijo()?250:470));
   travel=root.classList.contains('fijada')?root.offsetHeight-panel.offsetHeight:0;
   if(travel)paint();else show(at,(at+1)/photos.length);
-  frameUp();
+  frameUp();place();
  }
  function select(i){
   const next=Math.max(0,Math.min(photos.length-1,i));
@@ -224,7 +239,7 @@ const altoFijo=(()=>{
  addEventListener('scroll',()=>{if(travel&&!frame)frame=requestAnimationFrame(paint)},{passive:true});
  addEventListener('pageshow',measure);
  addEventListener('resize',measure);
- motion.addEventListener('change',measure);
+ motion.addEventListener('change',()=>{measure();chase()});
  new ResizeObserver(measure).observe(nav,{box:'border-box'});
  new ResizeObserver(measure).observe(panel);
  measure();

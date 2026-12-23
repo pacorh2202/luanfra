@@ -141,13 +141,10 @@
 @media(prefers-reduced-motion:reduce){
  #taller .visita-foto,#taller .visita-foto img,#taller .visita-foto>div,#taller .visita-foto[aria-hidden=false]>div{transition:none}
 }
-/* Paso de una foto a otra: la nueva corta a la anterior con el filo rojo */
+/* Paso de una foto a otra: la nueva corta a la anterior con el filo rojo (posición en recorrido.js) */
 #taller.visita{margin-top:0}
-@media(prefers-reduced-motion:no-preference){
- #taller .visita-foto{background:#090b0e;transition:opacity 0s .8s,visibility 0s .8s}
- #taller .visita-foto[aria-hidden=false]{z-index:1;transition:none}
- #taller .visita-filo{position:absolute;z-index:2;top:0;left:0;width:3px;height:100%;background:var(--acc);opacity:0;pointer-events:none}
-}
+#taller .visita-foto,#taller .visita-foto[aria-hidden=false]{background:#090b0e;opacity:1;transition:none;isolation:isolate}
+#taller .visita-filo{position:absolute;z-index:2;top:0;left:0;width:3px;height:100%;background:var(--acc);opacity:0;pointer-events:none}
 #taller .visita-pasos{z-index:3}
 @media(max-width:760px),(max-width:1050px) and (orientation:portrait){
  #taller .visita-foto:nth-of-type(3) img{--alto:min(var(--foto),82vw);height:var(--alto);top:calc((var(--foto) - var(--alto))*.62);object-fit:cover;object-position:50% 50%;mask-image:linear-gradient(transparent,#000 13%,#000 84%,transparent)}
@@ -265,10 +262,7 @@
 @media(prefers-reduced-motion:no-preference){
  /* la foto se acerca despacio mientras se avanza, y el texto entra tras el corte */
  #taller .visita-foto img,#taller .visita-foto[aria-hidden=false] img{scale:calc(1 + .045*var(--avance,0));transition:scale .35s ease-out}
- #taller .visita-foto>div{translate:none;opacity:1;transition:none}
- #taller .visita-foto :is(h3,p){opacity:0;translate:0 22px;transition:opacity 0s .8s,translate 0s .8s}
- #taller .visita-foto[aria-hidden=false] h3{opacity:1;translate:0;transition:opacity .45s .3s,translate .7s .3s cubic-bezier(.2,.75,.22,1)}
- #taller .visita-foto[aria-hidden=false] p{opacity:1;translate:0;transition:opacity .45s .42s,translate .7s .42s cubic-bezier(.2,.75,.22,1)}
+ #taller .visita-foto :is(h3,p){opacity:var(--entra,1);translate:0 calc(22px*(1 - var(--entra,1)))}
 }
 @media(min-width:1051px),(min-width:761px) and (orientation:landscape){
  /* la estrella llena todo el ancho de su lado, centrada y con los bordes fundidos */
@@ -296,3 +290,6 @@
 @media(max-width:760px) and (max-height:600px) and (orientation:portrait){.pase-activo .pase-panel{min-height:0}}
 #taller .visita-foto picture{display:contents}
 #taller .visita-foto source{display:none}
+#taller .visita-foto>div,#taller .visita-foto[aria-hidden=false]>div{translate:none;opacity:1;transition:none}
+/* Móvil: más recorrido por foto, para que un golpe de dedo no se las salte */
+@media(max-width:760px) and (orientation:portrait),(max-width:1050px) and (orientation:portrait){#taller.visita.fijada:after{height:280svh}}
