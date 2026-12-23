@@ -97,5 +97,19 @@
         }
       ]
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/recuperar/",
+      "schedule": "0 6 * * *"
+    }
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 300,
+      "regions": [
+        "fra1"
+      ]
+    }
+  }
 }

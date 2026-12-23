@@ -1,0 +1,3 @@
+.env*
+catalogo/*.pdf.md
+_build*
