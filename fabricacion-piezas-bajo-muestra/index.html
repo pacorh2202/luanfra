@@ -664,7 +664,8 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   }
 }</script>
 <style>@media(max-width:410px){.hero .h-xxl{font-size:min(10.3vw,2.7rem)}.sv-otras a{padding:14px;font-size:.92rem;overflow-wrap:anywhere}}</style>
-<link rel="stylesheet" href="/estudio/serie.css"><link rel="stylesheet" href="/estudio/piezas.css"></head>
+<link rel="stylesheet" href="/estudio/serie.css"><link rel="stylesheet" href="/estudio/piezas.css"><script defer src="/solicitudes.js"></script>
+</head>
 <body>
 
 <!-- ============ NAV ============ -->
@@ -789,8 +790,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 
 
 
-      <form class="form rv d1" id="formulario" novalidate>
-        <input type="hidden" name="_subject" value="Consulta web · Fabricación de piezas bajo muestra">
+      <form method="post" action="/api/solicitudes/" class="form rv d1" id="formulario" novalidate>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
                aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label for="f-emp">Nombre o empresa</label>
@@ -994,66 +994,6 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
   /* ---------- cinta ---------- */
   var cinta = document.getElementById('cintaPista');
   if(cinta) cinta.innerHTML = cinta.innerHTML + cinta.innerHTML;
-
-
-  /* ---------- formulario ---------- */
-  var form = document.getElementById('formulario'), aviso = document.getElementById('aviso');
-  var campo = function(id){ var n=document.getElementById(id); return n ? n.value.trim() : ''; };
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var emp=campo('f-emp'), mail=campo('f-mail'), msg=campo('f-msg');
-    if(!emp || !mail || !msg){
-      aviso.textContent='Completa el nombre, el email y la descripción de la pieza.';
-      aviso.className='aviso ver'; return;
-    }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){
-      aviso.textContent='Revisa el email: no parece válido.';
-      aviso.className='aviso ver'; return;
-    }
-
-    /* FormSubmit: destino = hash activado para operaciones@luanfra.com */
-    var boton = form.querySelector('button[type="submit"]');
-    var textoBoton = boton.textContent;
-    boton.disabled = true;
-    boton.textContent = 'Enviando…';
-    aviso.className='aviso';
-
-    var carga = new FormData(form);
-    carga.set('_subject', 'Consulta web · Fabricación de piezas bajo muestra');
-    carga.set('_template', 'table');
-    carga.set('_captcha', 'false');
-
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var temporizador = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
-
-    fetch('https://formsubmit.co/ajax/ed7541912776c0e15033d1019d89b965', {
-      method: 'POST',
-      headers: {'Accept': 'application/json'},
-      body: carga,
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function(r){
-      return r.json().then(function(d){
-        if(r.ok && (!d || d.success !== false)){
-          form.reset();
-          aviso.textContent='Consulta enviada a operaciones. Te responderemos lo antes posible.';
-          aviso.className='aviso ver bien';
-        }else{
-          var m = (d && (d.message || d.error)) ? (d.message || d.error)
-                    : 'No se ha podido enviar. Inténtalo de nuevo.';
-          aviso.textContent=m; aviso.className='aviso ver';
-        }
-      });
-    }).catch(function(){
-      aviso.textContent='No se ha podido enviar. Escríbenos a operaciones@luanfra.com o llama al 968 38 94 01.';
-      aviso.className='aviso ver';
-    }).then(function(){
-      clearTimeout(temporizador);
-      boton.disabled = false;
-      boton.textContent = textoBoton;
-    });
-  });
-
-
 
 
   /* ---------- listado de destinos ↔ puntos del mapa ---------- */
