@@ -643,7 +643,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 #granformato .ver{line-height:1.55}
 </style>
 <link rel="stylesheet" href="/portada-20261222/tipos.css"><link rel="stylesheet" href="/portada-20261222/opciones.css"><link rel="stylesheet" href="/portada-20261222/final.css"><link rel="stylesheet" href="/portada-20261222/ajuste8.css"><link rel="stylesheet" href="/portada-20261222/fotos9.css"><link rel="stylesheet" href="/portada-20261222/europa.css"><link rel="stylesheet" href="/portada-20261222/luz11.css"><link rel="stylesheet" href="/portada-20261222/seleccion12.css"><link rel="stylesheet" href="/portada-20261222/serie.css"><link rel="stylesheet" href="/portada-20261222/preciso.css"><script defer src="/portada-20261222/entrada.js"></script><link rel="stylesheet" href="/portada-20261222/pulso.css"><script defer src="/solicitudes.js"></script>
-</head>
+<link rel="stylesheet" href="/carrera.css"><script defer src="/carrera.js"></script></head>
 <body>
 
 <!-- ============ NAV ============ -->
@@ -673,7 +673,7 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
 </nav>
 
 <!-- ============ HERO (negro) ============ -->
-<header class="hero tema t-negro" id="top" data-tema="negro">
+<div class="carrera"><header class="hero tema t-negro" id="top" data-tema="negro">
   <div class="hero-maquina" aria-hidden="true">
     <picture><source srcset="/img/hero-torno.webp 2000w, /portada-20261222/hero-torno-1200.webp 1200w, /portada-20261222/hero-torno-640.webp 640w" sizes="100vw" type="image/webp">
       <img src="/img/hero-torno.jpg" alt="" width="2000" height="1267" fetchpriority="high" decoding="async"></picture>
@@ -697,7 +697,31 @@ footer{padding:56px 0 32px;border-top:1px solid var(--rule)}
       <div class="dato"><b data-n="40">40</b><span>Personas</span></div>
     </div>
   </div>
-</header>
+  <div class="trazado" inert>
+    <div class="wrap">
+      <div class="paso">
+        <small>Fresado CNC · Disco ranurado</small>
+        <strong>Del plano<br><span>a la pieza.</span></strong>
+        <p>En este disco, la fresa abre cada ranura siguiendo el contorno del plano.</p>
+        <a href="#taller">Ver trabajos del taller →</a>
+      </div>
+      <div class="corte" aria-hidden="true">
+        <svg viewBox="0 0 2496 1662" fill="none" stroke="#c8d6e5" stroke-width="4">
+          <defs><pattern id="reticula" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" stroke="#23303d" stroke-width="2"/></pattern></defs>
+          <rect width="100%" height="100%" fill="url(#reticula)" stroke="none"/>
+          <path stroke="#8495a7" stroke-dasharray="30 12 4 12" d="M250 838H2150 M1197 155V1530"/>
+          <g id="perfil" transform="rotate(-1 1197 820)">
+            <ellipse cx="1197" cy="820" rx="704" ry="488"/>
+            <path d="M493 820v138a704 488 0 0 0 1408 0V820"/>
+            <g stroke="#e2231a"><path d="M493 810V205 M1901 810V205 M493 245H1901 M470 268l46-46 M1878 268l46-46"/></g>
+          </g>
+        </svg>
+        <img src="/portada-20261222/seleccion-disco-1200.webp" srcset="/portada-20261222/seleccion-disco-640.webp 640w, /portada-20261222/seleccion-disco-1200.webp 1200w, /portada-20261222/seleccion-disco-2496.webp 2496w" sizes="(max-width:760px) 100vw, 65vw" alt="" loading="lazy" decoding="async">
+        <i></i>
+      </div>
+    </div>
+  </div>
+</header></div>
 
 <!-- ============ EMPRESA (blanco) ============ -->
 <section class="tema t-blanco" data-tema="blanco" id="empresa">
