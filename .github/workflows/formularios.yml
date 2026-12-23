@@ -1,0 +1,26 @@
+name: Formularios Luanfra
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: vigilancia-formularios
+  cancel-in-progress: false
+jobs:
+  comprobar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar Chrome
+        run: |
+          google-chrome --version
+          python3 -m pip install --quiet playwright==1.56.0
+      - name: Comprobar presupuesto, catálogo, PDF y acuses de Operaciones
+        run: python3 .github/vigilar.py
